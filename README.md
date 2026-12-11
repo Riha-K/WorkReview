@@ -113,7 +113,7 @@ multisenge_utae/
   export_notes.py               Turns test_metrics.json into a Markdown table
   plot_history.py               Plots history.json training curves
   models/
-    utae.py, ltae.py,           U-TAE and L-TAE, adapted from utae-paps (MIT)
+    utae.py, ltae.py,           U-TAE and L-TAE, adapted from utae-paps (MIT, see THIRD_PARTY_LICENSES.txt)
     positional_encoding.py
     ma_utae.py, fusion.py       Phase 2 dual-stream model, concat and gated fusion
     cmu.py                      Stage 1 projection heads, spatial InfoNCE, retrieval accuracy
