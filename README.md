@@ -13,6 +13,16 @@ The work moves through four phases. Each phase keeps the same data split, class 
 
 Trained weights, logs and result files are **not** in this repository. Only code and job scripts are included.
 
+### Overview figures
+
+Architecture of the main model (U-TAE SAR student), from the inputs to the 6-class output:
+
+![Architecture](figures/architecture_simple_utae_student.png)
+
+Full pipeline, from data preprocessing to evaluation, with what each head and full step trains:
+
+![Pipeline](figures/pipeline_flowchart_utae_student.png)
+
 ---
 
 ## Contents
@@ -122,6 +132,8 @@ multisenge_utae/
     s1_utae.py                  U-TAE SAR student (Phase 4, best)
     cmu_vit_utae.py             Stage 2 model: SAR student + optical U-TAE, bottleneck fusion
   *.sbatch                      Slurm job scripts for every run (see each phase below)
+
+figures/                        Architecture and pipeline diagrams used in this README
 ```
 
 ---
