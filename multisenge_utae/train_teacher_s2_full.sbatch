@@ -1,6 +1,6 @@
 #!/bin/bash
-# Ablation: U-TAE S2-only 10c P5 full (after run_c10_s2_head_v0/best.pt).
-#   sbatch --exclude=ragpu004,ragpu005,ragpu007 multisenge_utae/train_s2_c10_full.sbatch
+# Optical teacher: S2-only U-TAE, full step (after run_c10_s2_head_v0/best.pt). Trained on the 10-class map.
+#   sbatch --exclude=ragpu004,ragpu005,ragpu007 multisenge_utae/train_teacher_s2_full.sbatch
 #SBATCH -J utae_s2_c10_f
 #SBATCH -N 1
 #SBATCH -n 4

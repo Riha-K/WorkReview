@@ -1,5 +1,5 @@
 #!/bin/bash
-# Stage 1 CMU: S1 ViT-B/16 ↔ frozen S2-only U-TAE P5 teacher (c10).
+# Stage 1 CMU: S1 ViT-B/16 ↔ frozen S2-only U-TAE teacher (full step, 10-class map).
 #   sbatch --exclude=ragpu004,ragpu005,ragpu007 multisenge_utae/train_cmu.sbatch
 #SBATCH -J cmu_s1_vit
 #SBATCH -N 1

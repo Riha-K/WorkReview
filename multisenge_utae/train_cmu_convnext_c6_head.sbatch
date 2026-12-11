@@ -1,8 +1,5 @@
 #!/bin/bash
-# Stage 2: 6-class CONCAT head. Same GELU S2 teacher and ConvNeXt student as the 10-class head.
-# The 6-class and 10-class heads share the 10-class S2 encoder.
-# Does not touch cmu_vit_c6_head_v0.
-# Submit with the 10-class head once job 109030 has exited.
+# Stage 2: 6-class CONCAT head with the ConvNeXt student and the GELU S2 teacher encoder.
 #   cd /home/rihak_iitp/MTP/earth2
 #   sbatch --exclude=ragpu004,ragpu005,ragpu007 multisenge_utae/train_cmu_convnext_c6_head.sbatch
 #SBATCH -J cmu_cnx_c6h

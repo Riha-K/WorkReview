@@ -1,7 +1,7 @@
 #!/bin/bash
-# 10-class S2-only ReLU teacher full from that seed's head. Set SEED (43-46).
+# Optical teacher for a seed repeat: S2-only ReLU U-TAE, full step from that seed's head, 10-class map. Set SEED (43-46).
 #   SEED=43 sbatch --dependency=afterok:HEAD --exclude=ragpu004,ragpu005,ragpu007 \
-#     multisenge_utae/train_s2_c10_full_seed.sbatch
+#     multisenge_utae/train_teacher_s2_full_seed.sbatch
 #SBATCH -J s2f_seed
 #SBATCH -N 1
 #SBATCH -n 4

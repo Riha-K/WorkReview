@@ -26,9 +26,8 @@ Trained weights, logs and result files are **not** in this repository. Only code
 7. [Phase 3: CMU with a ViT SAR student](#7-phase-3-cmu-with-a-vit-sar-student)
 8. [Phase 4: CMU with ConvNeXt and U-TAE SAR students](#8-phase-4-cmu-with-convnext-and-u-tae-sar-students)
 9. [Evaluation and metrics](#9-evaluation-and-metrics)
-10. [Summary of test scores](#10-summary-of-test-scores)
-11. [Notes for reviewers](#11-notes-for-reviewers)
-12. [References](#12-references)
+10. [Notes for reviewers](#10-notes-for-reviewers)
+11. [References](#11-references)
 
 ---
 
@@ -97,7 +96,7 @@ multisenge_seg/                 Data, split, class map and metrics (shared by ev
   dataset.py                    Patch index, date selection, PyTorch dataset
   build_index.py                Caches the patch index to JSON (run once)
   splits.py                     Tile-based train / val / test split
-  taxonomy.py                   14 -> 6 and 14 -> 10 class maps
+  taxonomy.py                   14 -> 6 class map (the 10-class map is used only by the optical teacher)
   metrics.py                    Confusion matrix, weighted F1, kappa, class weights
   train.py                      Shared training helpers (seeding, channel statistics);
                                 also the baseline ConvLSTM+Inception trainer
@@ -122,7 +121,6 @@ multisenge_utae/
     s1_convnext.py              ConvNeXt-Tiny SAR student (Phase 4)
     s1_utae.py                  U-TAE SAR student (Phase 4, best)
     cmu_vit_utae.py             Stage 2 model: SAR student + optical U-TAE, bottleneck fusion
-    logit_residual.py           Imported by models/__init__.py; not part of the 6-class pipeline
   *.sbatch                      Slurm job scripts for every run (see each phase below)
 ```
 
@@ -215,7 +213,7 @@ Stage 2  [SAR student + S1 L-TAE] + [teacher encoder + S2 L-TAE]
            -> bottleneck fusion -> U-TAE decoder with S2 skip connections -> 6-class mask
 ```
 
-**Stage 0, optical teacher.** An S2-only U-TAE trained on the 10-class task: `train_s2_c10_head.sbatch`, then `train_s2_c10_full.sbatch`. The 10-class teacher is used for both the 6-class and 10-class studies.
+**Stage 0, optical teacher.** An S2-only U-TAE trained with `train_teacher_s2_head.sbatch`, then `train_teacher_s2_full.sbatch`. The teacher is trained on the 10-class map of the same dataset (`--num-classes 10`). Only its encoder and L-TAE are reused by the 6-class model, so its class count does not reach the 6-class output. Its checkpoint folder is `run_c10_s2_full_v0`.
 
 **Stage 1, alignment** (`train_cmu.py`, `train_cmu.sbatch`).
 - Pairs are the same patch on the same date, so the S1 and S2 images show the same ground.
@@ -243,7 +241,7 @@ Phase 4 keeps the CMU recipe from Phase 3 and changes the SAR student. Fusion is
 
 | Step | Script |
 |---|---|
-| Stage 0, GELU S2 teacher | `train_s2_c10_gelu_head.sbatch`, `train_s2_c10_gelu_full.sbatch` |
+| Stage 0, GELU S2 teacher | `train_teacher_s2_gelu_head.sbatch`, `train_teacher_s2_gelu_full.sbatch` |
 | Stage 1 | `train_cmu_convnext_gelu.sbatch` (resume: `train_cmu_convnext_gelu_resume.sbatch`) |
 | Stage 2 | `train_cmu_convnext_c6_head.sbatch`, `train_cmu_convnext_c6_full.sbatch` |
 
@@ -281,7 +279,7 @@ To report a mean and standard deviation, the whole U-TAE student chain is repeat
 
 | Step | Script (set `SEED=43` .. `46`) |
 |---|---|
-| Stage 0 teacher | `train_s2_c10_head_seed.sbatch`, `train_s2_c10_full_seed.sbatch` |
+| Stage 0 teacher | `train_teacher_s2_head_seed.sbatch`, `train_teacher_s2_full_seed.sbatch` |
 | Stage 1 | `train_cmu_utae_relu_seed.sbatch` |
 | Stage 2 | `train_cmu_utae_c6_head_seed.sbatch`, `train_cmu_utae_c6_full_seed.sbatch` |
 | Test | `eval_cmu_utae_c6_seed.sbatch` (`STEP=head` or `STEP=full`) |
@@ -314,34 +312,17 @@ Metrics are computed from one confusion matrix over all labelled test pixels (`m
 
 ---
 
-## 10. Summary of test scores
-
-Test tile 31UEQ, 6 classes. These numbers are listed so the code can be read against them; the result files themselves are not in this repository.
-
-| Phase | Best run | Weighted F1 | Kappa |
-|---|---|---|---|
-| Baseline | ConvLSTM+Inception-S1S2 (Wenger et al., 2023) | 0.9018 | 0.4186 |
-| 1 | U-TAE, S1+S2, full | 0.9387 | 0.5757 |
-| 2 | MA-UTAE, gated, full | 0.9353 | 0.5520 |
-| 3 | CMU, ViT student, concat, full | 0.9379 | 0.5804 |
-| 4 | CMU, ConvNeXt student, concat, head | 0.9393 | 0.5922 |
-| 4 | **CMU, U-TAE student, concat, full (seed 42)** | **0.9489** | **0.6285** |
-
-Seed repeats for the U-TAE student are in progress; the mean and standard deviation will be reported in the paper.
-
----
-
-## 11. Notes for reviewers
+## 10. Notes for reviewers
 
 - **Job scripts target the PARAM Rudra cluster.** Each `.sbatch` file has a hard-coded `cd` to the project folder, `#SBATCH -o/-e` log paths, and `module load MLDL/Pytorch-gpu`. Change these three things to run elsewhere. The Python commands inside are the part that matters.
 - **Checkpoint paths in the scripts** are passed through environment variables (`TEACHER`, `STUDENT`, `S2`, `HEAD`, `CKPT`, `OUT`) with defaults pointing at `multisenge_utae/checkpoints/...`.
 - **Scripts refuse to overwrite.** Most training scripts stop if the output folder already holds `last.pt`, so a finished run cannot be overwritten by mistake.
-- **10-class code paths exist** (`--num-classes 10`, `--loss ce_dice|ce_gdl`) because the same trainers serve a second study. Every run listed here uses `--num-classes 6` and the default weighted cross-entropy.
+- **Class count.** Every segmentation run uses `--num-classes 6` and the default weighted cross-entropy. The only `--num-classes 10` jobs are the `train_teacher_s2_*` scripts (see Phase 3, Stage 0). The trainers also accept 10 classes and `--loss ce_dice|ce_gdl`; those options are not used here.
 - **Where to start reading:** `multisenge_seg/dataset.py` for the data, `multisenge_utae/models/cmu.py` for the alignment loss, `multisenge_utae/models/cmu_vit_utae.py` for the fused model, and `multisenge_utae/train_cmu_vit.py` for the training loop.
 
 ---
 
-## 12. References
+## 11. References
 
 - R. Wenger, A. Puissant, J. Weber, L. Idoumghar, G. Forestier. *MultiSenGE: A multimodal and multitemporal benchmark dataset for land use/land cover remote sensing applications.* ISPRS Annals, V-3-2022, 635–640, 2022. <https://doi.org/10.5194/isprs-annals-V-3-2022-635-2022>
 - R. Wenger, A. Puissant, J. Weber, L. Idoumghar, G. Forestier. *Multimodal and multitemporal land use/land cover semantic segmentation on Sentinel-1 and Sentinel-2 imagery: an application on a MultiSenGE dataset.* Remote Sensing 15(1):151, 2023. <https://doi.org/10.3390/rs15010151>

@@ -2,10 +2,9 @@
 # Continue ConvNeXt Stage 1 from cmu_s1_convnext_gelu_v0/last.pt.
 # Same step as the ReLU ViT resume: epochs through 160, new cosine, lr 3e-5.
 # Patience 20. best.pt changes only when val retrieval acc strictly increases.
-# Waits until job 108993 exits 0 and the SiLU head test 109029 has finished,
-# so this does not take a GPU while those two still need one.
+# Submit after the first Stage 1 job stops at the cluster time limit.
 #   cd /home/rihak_iitp/MTP/earth2
-#   sbatch --dependency=afterok:108993,afterany:109029 --exclude=ragpu004,ragpu005,ragpu007 multisenge_utae/train_cmu_convnext_gelu_resume.sbatch
+#   sbatch --dependency=afterany:STAGE1_JOB --exclude=ragpu004,ragpu005,ragpu007 multisenge_utae/train_cmu_convnext_gelu_resume.sbatch
 #SBATCH -J cmu_s1_cnx_r
 #SBATCH -N 1
 #SBATCH -n 4

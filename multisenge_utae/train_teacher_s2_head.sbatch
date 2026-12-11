@@ -1,6 +1,6 @@
 #!/bin/bash
-# Ablation: U-TAE S2-only 10c P4 head.
-#   sbatch --exclude=ragpu004,ragpu005,ragpu007 multisenge_utae/train_s2_c10_head.sbatch
+# Optical teacher: S2-only U-TAE, head step. Trained on the 10-class map; the 6-class CMU runs use its encoder.
+#   sbatch --exclude=ragpu004,ragpu005,ragpu007 multisenge_utae/train_teacher_s2_head.sbatch
 #SBATCH -J utae_s2_c10_h
 #SBATCH -N 1
 #SBATCH -n 4

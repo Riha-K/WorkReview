@@ -1,7 +1,7 @@
 #!/bin/bash
-# Phase 4 step 1b: 10-class S2-only U-TAE, P5 full, GELU, seed 42.
-# Starts from run_c10_s2_gelu_head_v0. Does not touch run_c10_s2_full_v0.
-#   sbatch --dependency=afterok:108178 --exclude=ragpu004,ragpu005,ragpu007 multisenge_utae/train_s2_c10_gelu_full.sbatch
+# GELU optical teacher for the ConvNeXt student: S2-only U-TAE, full step, 10-class map, seed 42.
+# Starts from run_c10_s2_gelu_head_v0.
+#   sbatch --dependency=afterok:HEAD_JOB --exclude=ragpu004,ragpu005,ragpu007 multisenge_utae/train_teacher_s2_gelu_full.sbatch
 #SBATCH -J utae_s2_c10_gelu_f
 #SBATCH -N 1
 #SBATCH -n 4

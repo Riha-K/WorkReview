@@ -1,6 +1,6 @@
 #!/bin/bash
-# 10-class S2-only ReLU teacher head. Set SEED (43-46). Does not touch seed-42 v0 folders.
-#   SEED=43 sbatch --exclude=ragpu004,ragpu005,ragpu007 multisenge_utae/train_s2_c10_head_seed.sbatch
+# Optical teacher for a seed repeat: S2-only ReLU U-TAE, head step, 10-class map. Set SEED (43-46). Does not touch seed-42 v0 folders.
+#   SEED=43 sbatch --exclude=ragpu004,ragpu005,ragpu007 multisenge_utae/train_teacher_s2_head_seed.sbatch
 #SBATCH -J s2h_seed
 #SBATCH -N 1
 #SBATCH -n 4

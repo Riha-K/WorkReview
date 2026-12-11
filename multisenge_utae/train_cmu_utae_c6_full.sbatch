@@ -2,7 +2,7 @@
 # Stage 2: 6-class CONCAT full, from the ReLU U-TAE SAR head.
 # Does not touch cmu_vit_c6_full_v0 or cmu_convnext_c6_full_v0.
 #   cd /home/rihak_iitp/MTP/earth2
-#   sbatch --dependency=afterok:109565 --exclude=ragpu004,ragpu005,ragpu007 \
+#   sbatch --dependency=afterok:HEAD_JOB --exclude=ragpu004,ragpu005,ragpu007 \
 #     multisenge_utae/train_cmu_utae_c6_full.sbatch
 #SBATCH -J cmu_utae_c6f
 #SBATCH -N 1

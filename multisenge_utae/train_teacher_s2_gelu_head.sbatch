@@ -1,7 +1,6 @@
 #!/bin/bash
-# Phase 4 step 1: new 10-class S2-only U-TAE, P4 head, GELU, seed 42.
-# Does not touch checkpoints/run_c10_s2_head_v0 or run_c10_s2_full_v0.
-#   sbatch --exclude=ragpu004,ragpu005,ragpu007 multisenge_utae/train_s2_c10_gelu_head.sbatch
+# GELU optical teacher for the ConvNeXt student: S2-only U-TAE, head step, 10-class map, seed 42.
+#   sbatch --exclude=ragpu004,ragpu005,ragpu007 multisenge_utae/train_teacher_s2_gelu_head.sbatch
 #SBATCH -J utae_s2_c10_gelu_h
 #SBATCH -N 1
 #SBATCH -n 4

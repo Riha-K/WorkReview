@@ -1,9 +1,7 @@
 #!/bin/bash
-# Stage 2: 6-class CONCAT head. Same ReLU S2 teacher and ReLU U-TAE student as the 10-class head.
-# The 6-class and 10-class heads share the 10-class S2 encoder.
-# Does not touch cmu_vit_c6_head_v0 or cmu_convnext_c6_head_v0.
+# Stage 2: 6-class CONCAT head with the ReLU U-TAE student and the ReLU S2 teacher encoder.
 #   cd /home/rihak_iitp/MTP/earth2
-#   sbatch --dependency=afterok:109556 --exclude=ragpu004,ragpu005,ragpu007 \
+#   sbatch --dependency=afterok:STAGE1_JOB --exclude=ragpu004,ragpu005,ragpu007 \
 #     multisenge_utae/train_cmu_utae_c6_head.sbatch
 #SBATCH -J cmu_utae_c6h
 #SBATCH -N 1
