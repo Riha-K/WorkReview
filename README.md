@@ -19,6 +19,10 @@ Architecture of the main model (U-TAE SAR student), from the inputs to the 6-cla
 
 ![Architecture](figures/architecture_simple_utae_student.png)
 
+Tensor sizes inside one U-TAE branch: the encoder downsamples 256 × 256 to 32 × 32, the L-TAE merges the 4 dates, and the decoder upsamples back to 256 × 256:
+
+![U-TAE downsample and upsample](figures/utae_downsample_upsample.png)
+
 Full pipeline, from data preprocessing to evaluation, with what each head and full step trains:
 
 ![Pipeline](figures/pipeline_flowchart_utae_student.png)
@@ -133,7 +137,7 @@ multisenge_utae/
     cmu_vit_utae.py             Stage 2 model: SAR student + optical U-TAE, bottleneck fusion
   *.sbatch                      Slurm job scripts for every run (see each phase below)
 
-figures/                        Architecture and pipeline diagrams used in this README
+figures/                        Architecture, tensor-size and pipeline diagrams used in this README
 ```
 
 ---
