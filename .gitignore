@@ -1,0 +1,19 @@
+# Training outputs and data are not part of this repository.
+checkpoints/
+results/
+artifacts/
+*/checkpoints/
+*/results/
+*/artifacts/
+*.pt
+*.pth
+*.tgz
+*.tar.gz
+*.tif
+LULCDial-s1/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

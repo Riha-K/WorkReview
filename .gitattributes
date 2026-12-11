@@ -1,0 +1,3 @@
+* text=auto
+*.sbatch text eol=lf
+*.py text eol=lf
